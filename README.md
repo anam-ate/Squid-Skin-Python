@@ -2,21 +2,20 @@
 
 Web UI (same look as the Node version) plus a background loop that sends animation frames to a Teensy over **UDP**. Intended for a **Raspberry Pi** on the same LAN as your phone or laptop.
 
-## Push this repo to GitHub
+Repository: [github.com/anam-ate/Squid-Skin-Python](https://github.com/anam-ate/Squid-Skin-Python)
 
-On your PC (inside this folder, which is its own git repo):
-
-1. Create a **new empty repository** on GitHub (no README/license if you already have commits here).
-2. Add the remote and push (replace `YOUR_USER` and `YOUR_REPO`):
+## Clone and push (developers)
 
 ```bash
-cd squid-led-python
-git branch -M main
-git remote add origin https://github.com/YOUR_USER/YOUR_REPO.git
-git push -u origin main
+git clone https://github.com/anam-ate/Squid-Skin-Python.git
+cd Squid-Skin-Python
 ```
 
-If GitHub shows `master` instead of `main`, either rename the branch locally as above or push with `git push -u origin master`.
+To publish changes:
+
+```bash
+git push origin main
+```
 
 ## Run on Raspberry Pi (manual)
 
@@ -24,7 +23,7 @@ If GitHub shows `master` instead of `main`, either rename the branch locally as 
 sudo apt update
 sudo apt install -y python3 python3-venv python3-pip git
 
-git clone https://github.com/YOUR_USER/YOUR_REPO.git squid-led-python
+git clone https://github.com/anam-ate/Squid-Skin-Python.git squid-led-python
 cd squid-led-python
 python3 -m venv .venv
 source .venv/bin/activate
