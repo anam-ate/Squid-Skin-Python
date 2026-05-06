@@ -1,0 +1,43 @@
+# Squid LED controller (Flask + UDP to Teensy)
+#
+# Install on Raspberry Pi:
+#   1. Clone repo and create venv (see README.md).
+#   2. sudo cp deploy/squid-led-flask.service /etc/systemd/system/
+#   3. Edit User=, WorkingDirectory=, ExecStart=, and Environment= lines.
+#   4. sudo systemctl daemon-reload
+#   5. sudo systemctl enable --now squid-led-flask
+#
+# Optional env file (keeps secrets out of the unit):
+#   sudo tee /etc/squid-led-flask.env <<'EOF'
+#   TEENSY_IP=192.168.0.50
+#   TEENSY_PORT=6000
+#   HOST=0.0.0.0
+#   PORT=3000
+#   EOF
+#   Then add to [Service]: EnvironmentFile=/etc/squid-led-flask.env
+
+[Unit]
+Description=Squid LED Flask controller (web UI + Teensy UDP)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/squid-led-python
+
+# Use the venv Python so Flask is available
+ExecStart=/home/pi/squid-led-python/.venv/bin/python /home/pi/squid-led-python/app.py
+
+# Teensy / listen (override in EnvironmentFile or here)
+Environment=TEENSY_IP=192.168.0.50
+Environment=TEENSY_PORT=6000
+Environment=HOST=0.0.0.0
+Environment=PORT=3000
+
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
